@@ -1,0 +1,101 @@
+
+
+-- CREATING DATABASE
+CREATE DATABASE DDD_136_55DB;
+
+-- SELECTING TABLE BEFORE CREATING OR STUFF
+USE DDD_136_55DB;
+
+-- CREATING A TABLE WITHIN A DATABASE
+CREATE TABLE Client(
+	Client_Id VARCHAR(10) PRIMARY KEY,
+	Client_Name VARCHAR(20),
+	Client_Address VARCHAR(20),
+	TP INT, -- INT DOESN'T NEED A SIZE
+	Balance_Due INT,
+	Order_Date Date, -- DATE DOESN'T NEED A SIZE
+);
+
+-- ALTERNATIVE EVRSION OF PRIMARY KEYINGY
+CREATE TABLE Client(
+	Client_Id VARCHAR(10),
+	Client_Name VARCHAR(20),
+	Client_Address VARCHAR(20),
+	TP INT, -- INT DOESN'T NEED A SIZE
+	Balance_Due INT,
+	Order_Date Date, -- DATE DOESN'T NEED A SIZE
+	PRIMARY KEY(Client_Id),
+);
+
+-- INSERTING DATA INTO TABLE
+INSERT INTO Client(
+	Client_Id, Client_Name, Client_Address, TP, Balance_Due, Order_Date
+) VALUES (
+	'C100', 'Amali', 'Col07', 0772569014, 5000, '2012-02-13'
+);
+
+-- ALTERNATIVELY IF INSERTING EVERY COLUMNS
+INSERT INTO Client VALUES (
+	'C100', 'Amali', 'Col07', 0772569014, 5000, '2012-02-13'
+);
+
+-- USAGE OF CONSTRAINTS
+CREATE TABLE Client(
+	Client_Id VARCHAR(10) PRIMARY KEY constraint ck_id CHECK (Client_id like 'C%'), -- percentage is used for rest of the content which is not checked
+	Client_Name VARCHAR(20),
+	Client_Address VARCHAR(20) NOT NULL default 'Colombo', -- if address was not given it defaults to Colombo
+	TP INT NOT NULL, -- The NOT NULL constraint makes phone number required 
+	Balance_Due INT,
+	Order_Date Date,
+);
+
+-- FORIEGN KEY CONSTRAINT example
+CREATE TABLE Department(
+	DeptNo VARCHAR(3) PRIMARY KEY,
+	DeptName VARCHAR(10) NOT NULL
+);
+
+SELECT * FROM Department;
+
+
+-- WHEN CREATING FORIEGN KEY USE EXACT DATA TYPE AND SIZE SO THAT IT LINKS THE RELATIONSHIP PERFECTLY
+CREATE TABLE Employee(
+	EmpNo VARCHAR(3) PRIMARY KEY,
+	EName VARCHAR(10),
+	Salary INT,
+	Dno VARCHAR(3) FOREIGN KEY REFERENCES Department(DeptNo) 
+);
+
+SELECT * FROM Employee;
+
+
+
+
+-- EXERCISE (INVOICE, ORDERS, SALES, CUSTOMER)
+CREATE TABLE Invoice(
+	InvNo VARCHAR(3) PRIMARY KEY,
+	IName VARCHAR(10),
+	IDate DATE,
+);
+
+CREATE TABLE SalesPerson(
+	Emp_ID VARCHAR(5) PRIMARY KEY,
+	Emp_Name VARCHAR(20),
+);
+
+CREATE TABLE Customer(
+	Cus_Id VARCHAR(3) PRIMARY KEY,
+	CusName VARCHAR(20),
+	CStatus VARCHAR(3),
+);
+
+CREATE TABLE Orders(
+	Order_Id VARCHAR(5) PRIMARY KEY,
+	Ino VARCHAR(3) FOREIGN KEY REFERENCES Invoice(InvNo),
+	-- ALTERNATIVE WAY TO CREATE A FORIEGN KEY
+	-- Ino VARCHAR(3) REFERENCES Invoice(InvNo),
+
+	Eno VARCHAR(5) FOREIGN KEY REFERENCES SalesPerson(Emp_ID),
+	Cno VARCHAR(3) FOREIGN KEY REFERENCES Customer(Cus_Id),
+	SalesDate DATE,
+);
